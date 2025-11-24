@@ -1,0 +1,26 @@
+# ============================================================
+# Custom Template Recipes
+# ============================================================
+# Recipes are normally created through the recipe editor.
+# Each row contains three semicolon-separated cells.
+# Cells may be:
+# - null
+# - mat:IRON_INGOT
+# - tpl:template_id
+# - tpl:template_id*2 (amount validation where supported)
+# Quest CRAFT_RECIPE objectives use the key below `recipes:` as recipeId.
+# Custom shift-click safety is configured in config.yml:
+# - crafting.allowShiftClickCustomRecipes: false
+# - crafting.maxShiftCraftsPerClick: 64
+# When disabled, shift-click is cancelled before ingredients are consumed.
+# When enabled, batches are bounded by ingredients, inventory space, and cap.
+#
+# Example:
+# recipes:
+#   starter_sword:
+#     rows:
+#       - "null;mat:IRON_INGOT;null"
+#       - "null;mat:IRON_INGOT;null"
+#       - "null;mat:STICK;null"
+
+recipes: {}

@@ -12,9 +12,15 @@ public record ItemStats(
         double manaRegen,
         double healthRegen,
         double attackspeed,
-        double speed
+        double speed,
+        double strength,
+        double dexterity,
+        double intelligence,
+        double wisdom,
+        double blockChance,
+        double luck
 ) {
-    public static ItemStats zero(){ return new ItemStats(0,0,0,0,0,0,0,0, 0, 0, 0); }
+    public static ItemStats zero(){ return new ItemStats(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0); }
     public ItemStats add(ItemStats o){
         return new ItemStats(
                 damage + o.damage,
@@ -27,7 +33,13 @@ public record ItemStats(
                 manaRegen + o.manaRegen,
                 healthRegen + o.healthRegen,
                 attackspeed + o.attackspeed,
-                speed + o.speed
+                speed + o.speed,
+                strength + o.strength,
+                dexterity + o.dexterity,
+                intelligence + o.intelligence,
+                wisdom + o.wisdom,
+                blockChance + o.blockChance,
+                luck + o.luck
         );
     }
 }

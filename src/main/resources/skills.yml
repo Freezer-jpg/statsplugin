@@ -1,0 +1,146 @@
+combat:
+  preventBowMeleeDamage: true
+
+skillBindings:
+  byWeaponType:
+    BOW:
+      LEFT_CLICK: explosive_shot
+    CROSSBOW:
+      LEFT_CLICK: explosive_shot
+    STAFF:
+      LEFT_CLICK: mage_beam
+    SWORD:
+      RIGHT_CLICK: damage_boost
+    AXE:
+      RIGHT_CLICK: damage_boost
+  byTemplateId: {}
+
+skills:
+  damage_boost:
+    enabled: true
+    displayName: "Damage Boost"
+    description: "Temporarily increase your physical damage."
+    icon: BLAZE_POWDER
+    trigger:
+      type: RIGHT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+      requiredWeaponTypes: [SWORD, AXE]
+    manaCost: 25
+    cooldownSeconds: 20
+    durationSeconds: 6
+    damageBonusPercent: 50
+    refreshIfActive: false
+
+  explosive_shot:
+    enabled: true
+    displayName: "Explosive Shot"
+    description: "Fire an explosive projectile without drawing the bow."
+    icon: TNT
+    trigger:
+      type: LEFT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+      requiredWeaponTypes: [BOW, CROSSBOW]
+    manaCost: 25
+    cooldownSeconds: 8
+    damageMultiplier: 1.5
+    explosionRadius: 3.0
+    range: 24.0
+    projectileSpeed: 1.4
+    hitRadius: 0.8
+    breakBlocks: false
+    friendlyFire: false
+    passive:
+      alwaysActive: false
+      showCooldownMessages: false
+
+  mage_beam:
+    enabled: true
+    displayName: "Mage Beam"
+    description: "Fire a magical beam at the first hostile target."
+    icon: AMETHYST_SHARD
+    trigger:
+      type: LEFT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+      requireWeapon: false
+      requiredWeaponTypes: [STAFF, WAND]
+    manaCost: 10
+    cooldownSeconds: 1.0
+    damageMultiplier: 1.0
+    range: 18.0
+    hitRadius: 0.7
+
+  cleave:
+    enabled: true
+    displayName: "Cleave"
+    description: "Strike enemies in a cone in front of you."
+    icon: IRON_SWORD
+    trigger:
+      type: RIGHT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+      requiredWeaponTypes: [SWORD, AXE]
+    manaCost: 15
+    cooldownSeconds: 5
+    damageMultiplier: 1.25
+    range: 4.0
+    angleDegrees: 80
+    maxTargets: 5
+
+  arcane_bolt:
+    enabled: true
+    displayName: "Arcane Bolt"
+    description: "Fire a visible bolt at the first hostile target."
+    icon: AMETHYST_SHARD
+    trigger:
+      type: RIGHT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+    manaCost: 20
+    cooldownSeconds: 3
+    damageMultiplier: 1.5
+    range: 20.0
+    projectileSpeed: 1.2
+    hitRadius: 0.8
+
+  frost_nova:
+    enabled: true
+    displayName: "Frost Nova"
+    description: "Release a freezing shockwave around you."
+    icon: SNOWBALL
+    trigger:
+      type: RIGHT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+    manaCost: 30
+    cooldownSeconds: 12
+    damageMultiplier: 0.75
+    radius: 5.0
+    slowSeconds: 4
+    slowAmplifier: 1
+
+  piercing_shot:
+    enabled: true
+    displayName: "Piercing Shot"
+    description: "Hit several enemies in a straight line."
+    icon: ARROW
+    trigger:
+      type: LEFT_CLICK
+      allowAir: true
+      allowBlock: true
+      allowEntity: true
+      requiredWeaponTypes: [BOW, CROSSBOW]
+    manaCost: 20
+    cooldownSeconds: 6
+    damageMultiplier: 1.2
+    range: 25.0
+    hitRadius: 0.8
+    maxTargets: 5

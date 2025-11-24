@@ -21,6 +21,7 @@ public class ItemRarityManager {
         colors.put("EPIC",      TextColor.fromHexString("#AA00FF"));
         colors.put("LEGENDARY", TextColor.fromHexString("#FFAA00"));
         colors.put("MYTHIC",    TextColor.fromHexString("#FF3366"));
+        colors.put("BRONZE",    TextColor.fromHexString("#ff5134"));
 
         ConfigurationSection sec = plugin.getConfig().getConfigurationSection("rarities");
         if (sec != null) {

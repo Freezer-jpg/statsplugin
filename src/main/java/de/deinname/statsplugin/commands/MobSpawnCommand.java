@@ -27,14 +27,14 @@ public class MobSpawnCommand implements CommandExecutor, TabCompleter {
         }
 
         if (args.length < 2) {
-            p.sendMessage("§cNutzung: /mobspawn <type> <level>");
+            p.sendMessage("§cUsage: /mobspawn <type> <level>");
             return true;
         }
 
         String typeId = args[0];
         CustomMobType type = CustomMobType.byId(typeId);
         if (type == null) {
-            p.sendMessage("§cUnbekannter Mob-Typ. Verfügbar: " +
+            p.sendMessage("§cUnknown mob type. Available: " +
                     Arrays.stream(CustomMobType.values())
                             .map(CustomMobType::getId)
                             .collect(Collectors.joining(", ")));

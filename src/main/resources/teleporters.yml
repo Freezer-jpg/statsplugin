@@ -1,0 +1,76 @@
+# ============================================================
+# Teleporter Configuration Guide
+# ============================================================
+# This file defines physical teleporters, their menu icons,
+# unlock rules, quest requirements, and teleport costs.
+#
+# Admin tools:
+# - /teleporteradmin                         opens the editor GUI
+# - /teleporteradmin create <id> <name...> creates a teleporter
+# - /teleporteradmin delete <id>            deletes a teleporter
+# - /teleporteradmin unlock <player> <id>  unlocks for a player
+# - /teleporteradmin lock <player> <id>    removes one unlock
+# - /teleporteradmin resetall <player>     removes all unlocks
+# - /teleporteradmin listunlocked <player> lists player unlocks
+#
+# Unlock modes:
+# - RIGHT_CLICK: unlock by interacting with the teleporter block
+# - QUEST_ONLY: quest actions may unlock; normal interaction cannot
+# - ADMIN_ONLY: admin unlock only, unless allowQuest is explicitly true
+# - AUTO_DISCOVER: interacting with the discovered location unlocks it
+# - DISABLED: cannot be unlocked or used
+#
+# Quest requirements use quest ids from quests.yml.
+# requiredQuestState may be ACTIVE, READY_TO_CLAIM, or COMPLETED.
+# completedQuests requires every listed quest to be COMPLETED.
+#
+# icon.itemTemplateId is optional. If valid, the generated template item
+# is used in the GUI. Otherwise icon.material is used. Old scalar syntax
+# such as `icon: ENDER_PEARL` remains supported.
+#
+# Cost is read only from this file. Zero means the destination is free.
+# There is no global hardcoded 50-bronze fallback.
+#
+# Example:
+# teleporters:
+#   starter_camp:
+#     name: "Starter Camp"
+#     enabled: true
+#     world: "world"
+#     x: 0
+#     y: 70
+#     z: 0
+#     yaw: 0.0
+#     pitch: 0.0
+#
+#     icon:
+#       material: "ENDER_PEARL"
+#       itemTemplateId: ""
+#
+#     unlock:
+#       mode: "RIGHT_CLICK"
+#       allowRightClick: true
+#       allowQuest: true
+#       allowAdmin: true
+#
+#     requirements:
+#       requiredLevel: 1
+#       requiredQuest: ""
+#       requiredQuestState: ""
+#       completedQuests: []
+#
+#     cost:
+#       bronze: 0
+#       silver: 0
+#       gold: 0
+#
+# Quest integration:
+# - UNLOCK_TELEPORTER objectives count persistent unlock state. If the
+#   player already unlocked the id before entering the stage, the
+#   objective completes automatically.
+# - USE_TELEPORTER only progresses after a successful teleport.
+# - UNLOCK_TELEPORTER actions respect unlock.allowQuest.
+# - Final quest stages still become READY_TO_CLAIM; rewards are claimed
+#   separately through the reward GUI.
+
+teleporters: {}

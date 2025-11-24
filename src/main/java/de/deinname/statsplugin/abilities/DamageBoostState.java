@@ -23,10 +23,17 @@ import java.util.UUID;
 public class DamageBoostState implements Listener {
 
     private static final Map<UUID, Double> MULT = new HashMap<>();
+    private static final Map<UUID, Long> EXPIRES_AT = new HashMap<>();
 
     public static void activate(Plugin plugin, UUID id, int durationTicks, double multiplier) {
         MULT.put(id, multiplier);
-        Bukkit.getScheduler().runTaskLater(plugin, () -> MULT.remove(id), durationTicks);
+        long expiresAt = System.currentTimeMillis() + durationTicks * 50L;
+        EXPIRES_AT.put(id, expiresAt);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (EXPIRES_AT.getOrDefault(id, 0L) != expiresAt) return;
+            EXPIRES_AT.remove(id);
+            MULT.remove(id);
+        }, durationTicks);
     }
 
     public static boolean isActive(UUID id) {

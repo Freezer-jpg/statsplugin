@@ -61,6 +61,12 @@ public class StatsStorage {
             json.addProperty("manaRegen",   stats.getBaseManaRegen());
             json.addProperty("healthRegen", stats.getBaseHealthRegen());
             json.addProperty("speed",       stats.getBaseSpeed());
+            json.addProperty("strength",    stats.getBaseStrength());
+            json.addProperty("dexterity",   stats.getBaseDexterity());
+            json.addProperty("intelligence",stats.getBaseIntelligence());
+            json.addProperty("wisdom",      stats.getBaseWisdom());
+            json.addProperty("blockChance", stats.getBaseBlockChance());
+            json.addProperty("luck",        stats.getBaseLuck());
 
             json.addProperty("lastSaved", System.currentTimeMillis());
 
@@ -104,6 +110,12 @@ public class StatsStorage {
             if (json.has("manaRegen"))   stats.setBaseManaRegen(json.get("manaRegen").getAsDouble());
             if (json.has("healthRegen")) stats.setBaseHealthRegen(json.get("healthRegen").getAsDouble());
             if (json.has("speed"))       stats.setBaseSpeed(json.get("speed").getAsDouble());
+            if (json.has("strength"))    stats.setBaseStrength(json.get("strength").getAsDouble());
+            if (json.has("dexterity"))   stats.setBaseDexterity(json.get("dexterity").getAsDouble());
+            if (json.has("intelligence"))stats.setBaseIntelligence(json.get("intelligence").getAsDouble());
+            if (json.has("wisdom"))      stats.setBaseWisdom(json.get("wisdom").getAsDouble());
+            if (json.has("blockChance")) stats.setBaseBlockChance(json.get("blockChance").getAsDouble());
+            if (json.has("luck"))        stats.setBaseLuck(json.get("luck").getAsDouble());
 
 
             plugin.getLogger().info("✓ Stats erfolgreich geladen für: " + playerId);
@@ -189,6 +201,96 @@ public class StatsStorage {
         }
     }
 
+
+
+// === MINING LEVEL SPEICHERN/LADEN ===
+
+public void saveMining(de.deinname.statsplugin.mining.PlayerMining mining, UUID playerId) {
+    File file = getPlayerFile(playerId);
+
+    try {
+        JsonObject json;
+        if (file.exists()) {
+            try (FileReader reader = new FileReader(file)) {
+                json = gson.fromJson(reader, JsonObject.class);
+            }
+        } else {
+            json = new JsonObject();
+            json.addProperty("uuid", playerId.toString());
+        }
+
+        json.addProperty("miningLevel", mining.getLevel());
+        json.addProperty("miningXp", mining.getXP());
+        json.addProperty("breakingPowerBonus", mining.getBreakingPowerBonus());
+        json.addProperty("miningSpeedBonus", mining.getMiningSpeedBonus());
+        json.addProperty("miningLuckBonus", mining.getMiningLuckBonus());
+        json.addProperty("lastSaved", System.currentTimeMillis());
+
+        try (FileWriter writer = new FileWriter(file)) {
+            gson.toJson(json, writer);
+        }
+    } catch (IOException e) {
+        plugin.getLogger().log(Level.SEVERE, "Failed to save mining data for " + playerId, e);
+    }
+}
+
+public void loadMining(de.deinname.statsplugin.mining.PlayerMining mining, UUID playerId) {
+    File file = getPlayerFile(playerId);
+    if (!file.exists()) return;
+
+    try (FileReader reader = new FileReader(file)) {
+        JsonObject json = gson.fromJson(reader, JsonObject.class);
+        if (json.has("miningLevel")) mining.setLevel(json.get("miningLevel").getAsInt());
+        if (json.has("miningXp")) mining.setXP(json.get("miningXp").getAsDouble());
+        if (json.has("breakingPowerBonus")) mining.setBreakingPowerBonus(json.get("breakingPowerBonus").getAsDouble());
+        if (json.has("miningSpeedBonus")) mining.setMiningSpeedBonus(json.get("miningSpeedBonus").getAsDouble());
+        if (json.has("miningLuckBonus")) mining.setMiningLuckBonus(json.get("miningLuckBonus").getAsDouble());
+    } catch (IOException e) {
+        plugin.getLogger().log(Level.SEVERE, "Failed to load mining data for " + playerId, e);
+    } catch (Exception e) {
+        plugin.getLogger().log(Level.WARNING, "Corrupt mining data for " + playerId + " - using defaults", e);
+    }
+}
+
+public void saveForaging(de.deinname.statsplugin.foraging.PlayerForaging foraging, UUID playerId) {
+    File file = getPlayerFile(playerId);
+    try {
+        JsonObject json = file.exists() ? readObject(file) : new JsonObject();
+        json.addProperty("uuid", playerId.toString());
+        json.addProperty("foragingLevel", foraging.getLevel());
+        json.addProperty("foragingXp", foraging.getXP());
+        json.addProperty("foragingPowerBonus", foraging.getForagingPowerBonus());
+        json.addProperty("foragingSpeedBonus", foraging.getForagingSpeedBonus());
+        json.addProperty("foragingFortuneBonus", foraging.getForagingFortuneBonus());
+        json.addProperty("lastSaved", System.currentTimeMillis());
+        try (FileWriter writer = new FileWriter(file)) { gson.toJson(json, writer); }
+    } catch (IOException e) {
+        plugin.getLogger().log(Level.SEVERE, "Failed to save foraging data for " + playerId, e);
+    }
+}
+
+public void loadForaging(de.deinname.statsplugin.foraging.PlayerForaging foraging, UUID playerId) {
+    File file = getPlayerFile(playerId);
+    if (!file.exists()) return;
+    try {
+        JsonObject json = readObject(file);
+        if (json.has("foragingLevel")) foraging.setLevel(json.get("foragingLevel").getAsInt());
+        if (json.has("foragingXp")) foraging.setXP(json.get("foragingXp").getAsDouble());
+        if (json.has("foragingPowerBonus")) foraging.setForagingPowerBonus(json.get("foragingPowerBonus").getAsDouble());
+        if (json.has("foragingSpeedBonus")) foraging.setForagingSpeedBonus(json.get("foragingSpeedBonus").getAsDouble());
+        if (json.has("foragingFortuneBonus")) foraging.setForagingFortuneBonus(json.get("foragingFortuneBonus").getAsDouble());
+    } catch (Exception e) {
+        plugin.getLogger().log(Level.WARNING, "Corrupt foraging data for " + playerId + " - using defaults", e);
+    }
+}
+
+private JsonObject readObject(File file) throws IOException {
+    try (FileReader reader = new FileReader(file)) {
+        JsonObject json = gson.fromJson(reader, JsonObject.class);
+        return json == null ? new JsonObject() : json;
+    }
+}
+
     // === HILFSMETHODEN ===
 
     // Stats löschen
@@ -223,6 +325,10 @@ public class StatsStorage {
             if (lvl != null) {
                 saveLevel(lvl, stats.getPlayerId());
             }
+            de.deinname.statsplugin.mining.PlayerMining mining = manager.getMining(stats.getPlayerId());
+            if (mining != null) saveMining(mining, stats.getPlayerId());
+            de.deinname.statsplugin.foraging.PlayerForaging foraging = manager.getForaging(stats.getPlayerId());
+            if (foraging != null) saveForaging(foraging, stats.getPlayerId());
             count++;
         }
         plugin.getLogger().info("[Storage] Alle Stats & Level gespeichert (" + count + " Spieler)");

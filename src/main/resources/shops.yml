@@ -1,0 +1,61 @@
+# ============================================================
+# NPC Shop Definitions
+# ============================================================
+# Each shop has an id, display name, villager profession, and offers.
+# mode BUY means the player buys from the shop; SELL means the shop buys.
+# Use `item` for vanilla materials or `template_id` for saved item templates.
+# Prices are currently expressed in bronze using price_bronze.
+# Quest OPEN_SHOP, BUY_FROM_SHOP, SELL_TO_SHOP objectives and OPEN_SHOP
+# actions reference the shop key below `shops:` as shopId.
+#
+# Example offer:
+# - mode: BUY
+#   template_id: starter_sword
+#   amount: 1
+#   price_bronze: 250
+
+shops:
+  blacksmith:
+    name: "Blacksmith"
+    npc:
+      profession: WEAPONSMITH
+    offers:
+      - mode: BUY
+        item: IRON_SWORD
+        amount: 1
+        price_bronze: 250
+
+      - mode: BUY
+        item: ARROW
+        amount: 16
+        price_bronze: 40
+
+      - mode: SELL
+        item: IRON_INGOT
+        amount: 1
+        price_bronze: 15
+
+  alchemist:
+    name: "Alchemist"
+    npc:
+      profession: CLERIC
+    offers:
+      - mode: SELL
+        item: ROTTEN_FLESH
+        amount: 16
+        price_bronze: 10
+
+      - mode: BUY
+        item: GLASS_BOTTLE
+        amount: 8
+        price_bronze: 20
+
+  template_demo:
+    name: "Template Demo"
+    npc:
+      profession: LIBRARIAN
+    offers:
+      - mode: BUY
+        template_id: "example_template_id"
+        amount: 1
+        price_bronze: 100

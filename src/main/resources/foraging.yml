@@ -1,0 +1,123 @@
+worldProtection:
+  enabled: true
+  protectNonMiningBlocks: true
+  protectNonForagingBlocks: true
+  creativeBypass: true
+  allowOpBypass: false
+  bypassPermission: "statsplugin.bypass.worldbreak"
+
+foraging:
+  mode: "PROTOCOLLIB_CUSTOM_BLOCKS"
+  harvest:
+    mode: "BLOCK_BY_BLOCK"
+    scheduleWholeTreeRespawnOnFirstLog: true
+    removeOnlyClickedLog: true
+    dropsPerLog: true
+  interaction:
+    cancelAxeRightClick: true
+  feedback:
+    actionbar: false
+    blockCracks: true
+  enabled: true
+  progression:
+    maxLevel: 100
+    xpBase: 50.0
+    xpMultiplier: 1.12
+  stats:
+    baseForagingPower: 1.0
+    baseForagingSpeed: 1.0
+    baseForagingFortune: 0.0
+  formulas:
+    minForagingSeconds: 0.1
+  zoneEffects:
+    enabled: true
+    refreshTicks: 20
+    durationTicks: 60
+    miningFatigue:
+      enabled: true
+      amplifier: 2
+    haste:
+      enabled: true
+      amplifier: 0
+    visualAttackSpeed:
+      enabled: true
+      amount: 20.0
+    hideParticles: true
+    hideIcon: true
+    ambient: false
+  resources:
+    oak_tree:
+      name: "Oak Tree"
+      enabled: true
+      logBlocks: ["OAK_LOG", "OAK_WOOD"]
+      leafBlocks: ["OAK_LEAVES"]
+      requiredToolTypes: ["AXE"]
+      requirements:
+        requiredForagingLevel: 1
+        requiredForagingPower: 1.0
+      chopping:
+        seconds: 5.0
+        foragingXp: 10
+        playerXp: 0
+      treeDetection:
+        maxLogs: 80
+        maxLeaves: 180
+        logSearchRadius: 8
+        leafSearchRadius: 6
+        leafSeedRadius: 3
+        maxLeafRadiusFromClickedLog: 10
+        maxDistanceFromAnyDetectedLog: 6
+        requireLeavesNearby: false
+        includeLeavesInRespawn: true
+        removeLeavesOnHarvest: false
+        preferNaturalLeaves: true
+        useMinecraftLeafDistanceIfAvailable: true
+        maxMinecraftLeafDistance: 6
+      respawnSeconds: 60
+      drops:
+        - type: "VANILLA"
+          material: "OAK_LOG"
+          minAmount: 2
+          maxAmount: 5
+          chance: 100.0
+        - type: "VANILLA"
+          material: "APPLE"
+          minAmount: 1
+          maxAmount: 1
+          chance: 5.0
+    birch_tree:
+      name: "Birch Tree"
+      enabled: true
+      logBlocks: ["BIRCH_LOG", "BIRCH_WOOD"]
+      leafBlocks: ["BIRCH_LEAVES"]
+      requiredToolTypes: ["AXE"]
+      requirements:
+        requiredForagingLevel: 1
+        requiredForagingPower: 1.0
+      chopping:
+        seconds: 5.0
+        foragingXp: 10
+        playerXp: 0
+      treeDetection:
+        maxLogs: 80
+        maxLeaves: 180
+        logSearchRadius: 8
+        leafSearchRadius: 6
+        leafSeedRadius: 3
+        maxLeafRadiusFromClickedLog: 10
+        maxDistanceFromAnyDetectedLog: 6
+        requireLeavesNearby: false
+        includeLeavesInRespawn: true
+        removeLeavesOnHarvest: false
+        preferNaturalLeaves: true
+        useMinecraftLeafDistanceIfAvailable: true
+        maxMinecraftLeafDistance: 6
+      respawnSeconds: 60
+      drops:
+        - type: "VANILLA"
+          material: "BIRCH_LOG"
+          minAmount: 2
+          maxAmount: 5
+          chance: 100.0
+
+foragingZones: {}

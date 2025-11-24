@@ -1,0 +1,44 @@
+# ============================================================
+# Loot Configuration
+# ============================================================
+# A table performs `rolls` weighted selections from its entries.
+# Each entry uses either template or lootbag, plus weight and min/max.
+# Higher weight means a higher relative chance.
+# Quest objectives/actions reference lootbags by id with OPEN_LOOTBAG
+# and GIVE_LOOTBAG, for example `starter_bag`.
+
+loot:
+  tables:
+    zombie_easy:
+      rolls: 1
+      entries:
+        - template: starter_sword
+          weight: 5
+          min: 1
+          max: 1
+        - template: basic_potion
+          weight: 20
+          min: 1
+          max: 3
+  mobs:
+    ZOMBIE: zombie_easy
+    HUSK: zombie_easy
+    DROWNED: zombie_easy
+  custom_mobs:
+    zombie_warrior: zombie_easy
+
+lootbags:
+  bags:
+    starter_bag:
+      material: BUNDLE
+      name: "&6Starter Lootbag"
+      lore:
+        - "&7Right click to open."
+      inventory:
+        title: "&8Starter Lootbag"
+        size: 27
+      entries:
+        - template: basic_potion
+          chance: 100
+          min: 1
+          max: 2

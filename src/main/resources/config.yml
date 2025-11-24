@@ -1,122 +1,141 @@
-xp:
-  base: 100.0       # (für PlayerLevel.configure)
-  multiplier: 1.15
-  max-level: 100
+# ============================================================
+# StatsPlugin Core Configuration
+# ============================================================
+# This file contains only global module switches and debug flags.
+#
+# Other settings are organized into:
+# - progression.yml: XP, mana, respec, mining progression
+# - stats.yml: stat display, lore colors, rarity colors
+# - combat.yml: combat and ability settings
+# - mobs.yml: custom mob and spawnpoint runtime settings
+# - loot.yml: loot tables and lootbags
+# - quests.yml: quest definitions and quest visibility
+# - quest_npcs.yml: physical quest NPC locations
+# - quest_areas.yml: cuboid quest triggers and area actions
+# - quest_objects.yml: persistent interactable and gatherable quest displays
+# - mobspawns.yml: physical custom mob spawnpoints
+# - shops.yml: NPC shop definitions
+# - recipes.yml: custom template recipes
+# - teleporters.yml: physical teleporter definitions
+#
+# Existing servers may keep legacy sections here. The plugin reads split
+# files first and falls back to old config.yml paths for compatibility.
 
-  # Anzeige-Optionen für "+XP"
-  announce:
-    chat: false           # false setzen, wenn du die Chat-Meldung ausschalten willst (z. B. wenn PlayerLevel selbst meldet)
-    color: "#FFD166"      # Farbe der Chat-Meldung
+modules:
+  auction-house: true
+  npc-shop: true
+  mobs: true
+  quests: true
+  lootbags: true
+  mining: true
+  foraging: true
 
-  mobs:
-    default: 0
+dungeons:
+  enabled: true
+  schematic: "dungeon.schem"
+  requireSchematicOnStartup: false
 
-    # Gruppen (werden nur genutzt, wenn der exakte Mob nicht definiert ist)
-    HOSTILE: 4
-    PASSIVE: 1
-    NEUTRAL: 2
+debug:
+  skills: false
+  questNpcInteraction: false
+  questMarkers: false
+  questRewards: false
+  questLootbags: false
+  questRecipes: false
+  questShops: false
+  questTeleporters: false
+  teleporters: false
+  questObjects: false
+  performance: false
+  warn-main-thread-sqlite: true
+  slow-operation-ms: 50
+  spawnpoints: false
+  quests: false
+  questVisuals: false
+  questNpcProtection: false
+  questNpcVisibility: false
+  choiceRewards: false
+  questAvailability: false
+  questAreas: false
+  questActions: false
+  mining: false
+  miningEvents: false
+  miningZones: false
+  miningFormula: false
+  miningStats: false
+  miningPackets: false
+  miningEffects: false
+  gatheringEffects: false
+  miningCracks: false
+  miningProtection: false
+  miningMatch: true
+  miningSessions: false
+  miningDrops: false
+  miningBreakFinalize: false
+  miningTiming: false
+  miningFinalize: false
+  miningHardCancel: false
+  foragingSessions: false
+  foragingPackets: false
+  foragingTreeDetection: false
+  foragingCracks: false
+  foragingFinalize: false
+  itemStats: false
+  questMining: false
+  currency: false
+  currencyDrops: false
+  mobLoot: false
+  scoreboard: false
+  crafting: false
 
-    # Exakte Mobs (haben Vorrang vor Gruppen)
-    WITCH: 20
-    ZOMBIE: 6
-    SKELETON: 6
-    SPIDER: 6
-    CREEPER: 8
-    ENDERMAN: 12
+gatheringEffects:
+  enabled: true
+  refreshTicks: 20
+  durationTicks: 60
+  hideParticles: true
+  hideIcon: true
+  ambient: false
+  haste:
+    enabled: true
+    amplifier: 0
+  miningFatigue:
+    enabled: true
+    amplifier: 4
 
-    IRON_GOLEM: 10   # <-- jetzt explizit drin
-    SNOW_GOLEM: 3
-    WOLF: 2
+# General teleporter timing remains here. Destination prices live only in teleporters.yml.
+teleporters:
+  out_of_combat_seconds: 10
 
-    COW: 5
-    SHEEP: 5
-    PIG: 5
-    CHICKEN: 5
+crafting:
+  # Safe default: cancel custom recipe shift-clicks before any item changes.
+  allowShiftClickCustomRecipes: true
+  # Used only when shift-click support is enabled. Also hard-capped at 64.
+  maxShiftCraftsPerClick: 64
 
-
-mana:
-  base-max: 50.0
-  per-level: 5.0
-  base-regen: 1.0
-  regen-per-level: 0.1
-
-
-ability:
-  damage_boost:
-    cost: 25.0
-    multiplier: 1.5
-    duration-ticks: 60
-    cooldown-ticks: 100
-
-
-rarities:
-  COMMON: "#C0C0C0"
-  UNCOMMON: "#55FF55"
-  RARE: "#5555FF"
-  EPIC: "#AA00FF"
-  LEGENDARY: "#FFAA00"
-  MYTHIC: "#FF3366"
-
-lore_colors:
-  damage:      "#FF5555"
-  critchance:  "#55FFFF"
-  critdamage:  "#FFD700"
-  health:      "#FF5555"
-  armor:       "#AAAAAA"
-  range:       "#55FF55"
-  mana:        "#00AAFF"
-  manaregen:   "#00AAFF"
-  custom:      "#BFBFBF"
-  healthregen: "#FF7777"
-  attackspeed: "#FF7777"
-  speed: "FFFFFF"
-
-stats_display:
-  order:
-    - damage
-    - critchance
-    - critdamage
-    - attackspeed
-    - range
-    - health
-    - armor
-    - mana
-    - manaregen
-    - healthregen
-    - speed
-
+currency:
+  symbol: "⛂"
+  compactFormat: true
+  showZeroGold: true
+  showZeroSilver: true
+  showZeroBronze: true
   colors:
-    damage:      "#FF5555"
-    critchance:  "#55FFFF"
-    critdamage:  "#FFD166"
-    attackspeed: "#FFD166"
-    range:       "#55FF55"
-    health:      "#FF4444"
-    armor:       "#AAAAAA"
-    mana:        "#55AAFF"
-    manaregen:   "#55AAFF"
-    healthregen: "#FF77AA"
-    speed:       "#FFFFFF"
+    gold: "#FFD700"
+    silver: "#FFFFFF"
+    bronze: "#CD7F32"
+  coinTemplates:
+    bronze: "bronze_coin"
+    silver: "silver_coin"
+    gold: "gold_coin"
+  fallbackCoinItems: true
+  fallbackDirectToWallet: false
 
-  labels:
-    header_stats: "=== Stats ==="
-    damage: "Damage"
-    critchance: "Crit Chance"
-    critdamage: "Crit Damage"
-    attackspeed: "Attack Speed"
-    range: "Range"
-    health: "Health"
-    armor: "Armor"
-    mana: "Mana"
-    manaregen: "Mana Regen"
-    healthregen: "Health Regen"
-    speed: "Speed"
-    header_level: "=== Level & XP ==="
-    level: "Level"
-    xp: "XP"
-    skillpoints: "Skill Points"
-
-combat:
-  knockback:
-    base: 0.40
-    y: 0.35
+scoreboard:
+  enabled: true
+  showCurrency: true
+  showTrackedQuests: true
+  showOnline: true
+  showIp: true
+  keepOnlineAndIpAtBottom: true
+  serverIp: "yourserver.net"
+  maxTrackedQuestLines: 8
+  currencyCompact: true

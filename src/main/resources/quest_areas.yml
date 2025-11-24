@@ -1,0 +1,72 @@
+# ============================================================
+# Quest Area Configuration
+# ============================================================
+# Quest areas are named regions used by ENTER_AREA and EXIT_AREA objectives.
+# This first version supports CUBOID areas only.
+#
+# In-game management:
+# - /questarea                 Open the area list GUI
+# - /questarea create <id>     Create an area at your location
+# - /questarea pos1 <id>       Set the first cuboid corner
+# - /questarea pos2 <id>       Set the second cuboid corner
+# - /questarea tp <id>         Teleport to the area center
+# - /questarea show <id>       Show a temporary particle outline
+# - /questarea delete <id>     Delete an area
+# - /questarea reload          Reload this file
+#
+# Quest objective examples:
+# - id: enter_cave
+#   type: ENTER_AREA
+#   areaId: dark_cave_entrance
+#   amount: 1
+#
+# - id: leave_cave
+#   type: EXIT_AREA
+#   areaId: dark_cave_entrance
+#   amount: 1
+#
+# Quest start trigger:
+# startTriggers:
+#   - type: ENTER_AREA
+#     areaId: dark_cave_entrance
+#
+# Supported onEnter/onExit actions:
+# MESSAGE, TITLE, SOUND, PARTICLE, POTION_EFFECT, TELEPORT,
+# START_QUEST, COMPLETE_OBJECTIVE, GIVE_ITEM_TEMPLATE, GIVE_QUEST_ITEM,
+# GIVE_LOOTBAG, OPEN_SHOP, GIVE_XP, GIVE_CURRENCY,
+# SET_SPAWNPOINT_ENABLED, UNLOCK_TELEPORTER,
+# RUN_CONSOLE_COMMAND, RUN_PLAYER_COMMAND.
+# MESSAGE, TITLE, SOUND, PARTICLE, POTION_EFFECT, TELEPORT,
+# START_QUEST, COMPLETE_OBJECTIVE, RUN_CONSOLE_COMMAND, RUN_PLAYER_COMMAND.
+#
+# Available placeholders:
+# {player}, {areaId}, {questId}, {stageId}
+#
+# Example:
+# areas:
+#   dark_cave_entrance:
+#     name: "Dark Cave Entrance"
+#     world: "MMO"
+#     shape: "CUBOID"
+#     pos1: {x: 100, y: 60, z: 100}
+#     pos2: {x: 120, y: 70, z: 120}
+#     enabled: true
+#     trigger:
+#       oncePerPlayer: false
+#       cooldownSeconds: 5
+#     onEnter:
+#       - type: "TITLE"
+#         title: "Dark Cave"
+#         subtitle: "Something feels wrong..."
+#         fadeIn: 10
+#         stay: 40
+#         fadeOut: 10
+#       - type: "SOUND"
+#         sound: "ENTITY_WARDEN_HEARTBEAT"
+#         volume: 1.0
+#         pitch: 1.0
+#     onExit:
+#       - type: "MESSAGE"
+#         text: "You leave the darkness behind."
+
+areas: {}

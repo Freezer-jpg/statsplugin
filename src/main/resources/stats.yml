@@ -1,0 +1,96 @@
+# ============================================================
+# Stats Display Configuration
+# ============================================================
+# Reorder stats by moving entries in stats_display.order.
+# Colors use six-digit hex values such as "#FF5555".
+# labels controls text shown by /stats and menus.
+
+rarities:
+  COMMON: "#C0C0C0"
+  UNCOMMON: "#55FF55"
+  RARE: "#5555FF"
+  EPIC: "#AA00FF"
+  LEGENDARY: "#FFAA00"
+  MYTHIC: "#FF3366"
+  BRONZE: "#FF5134"
+
+lore_colors:
+  damage: "#FF5555"
+  critchance: "#FFFF55"
+  critdamage: "#FFAA00"
+  health: "#FF5555"
+  armor: "#AAAAAA"
+  range: "#00AAAA"
+  mana: "#55FFFF"
+  manaregen: "#55FFFF"
+  custom: "#BFBFBF"
+  healthregen: "#FF5555"
+  attackspeed: "#FF55FF"
+  speed: "#FFFFFF"
+  strength: "#FF4500"
+  dexterity: "#00FF7F"
+  intelligence: "#9370DB"
+  wisdom: "#FFD700"
+  blockchance: "#B0C4DE"
+  luck: "#7CFC00"
+
+stats_display:
+  order:
+    - damage
+    - critchance
+    - critdamage
+    - attackspeed
+    - range
+    - health
+    - armor
+    - mana
+    - manaregen
+    - healthregen
+    - speed
+    - strength
+    - dexterity
+    - intelligence
+    - wisdom
+    - blockchance
+    - luck
+  colors:
+    damage: "#FF5555"
+    critchance: "#FFFF55"
+    critdamage: "#FFAA00"
+    attackspeed: "#FF55FF"
+    range: "#00AAAA"
+    health: "#FF5555"
+    armor: "#AAAAAA"
+    mana: "#55FFFF"
+    manaregen: "#55FFFF"
+    healthregen: "#FF5555"
+    speed: "#FFFFFF"
+    strength: "#FF4500"
+    dexterity: "#00FF7F"
+    intelligence: "#9370DB"
+    wisdom: "#FFD700"
+    blockchance: "#B0C4DE"
+    luck: "#7CFC00"
+  labels:
+    header_stats: "=== Stats ==="
+    damage: "Damage"
+    critchance: "Crit Chance"
+    critdamage: "Crit Damage"
+    attackspeed: "Attack Speed"
+    range: "Reach"
+    health: "Health"
+    armor: "Armor"
+    mana: "Mana"
+    manaregen: "Mana Regen"
+    healthregen: "Health Regen"
+    speed: "Speed"
+    strength: "Strength"
+    dexterity: "Dexterity"
+    intelligence: "Intelligence"
+    wisdom: "Wisdom"
+    blockchance: "Block Chance"
+    luck: "Luck"
+    header_level: "=== Level & XP ==="
+    level: "Level"
+    xp: "XP"
+    skillpoints: "Skill Points"

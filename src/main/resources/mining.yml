@@ -1,0 +1,143 @@
+# ============================================================
+# MMO Mining Configuration Guide
+# ============================================================
+# Controls mineable resources, drops, requirements, formulas,
+# respawns, and cuboid mining zones.
+#
+# Item stats:
+# - breakingPower overcomes resource requirements.
+# - miningSpeed is an additive multiplier bonus (0.15 = +15%).
+# - miningLuck adds extra items after the configured amount range.
+# Use /itemadmin setstat breakingPower|miningSpeed|miningLuck <value>.
+#
+# Admin:
+# /miningadmin opens the editor. createzone/deletezone/pos1/pos2
+# manage zones. createresource/addlookblock manage resources.
+# validate reports invalid entries. cleanup opens a confirmation GUI.
+# Legacy mining.baseTimeSeconds is read as miningSeconds.
+# Legacy blockToughness is ignored and is no longer required.
+#
+# Formula variables: miningSeconds, miningSpeed,
+# zoneBreakTimeMultiplier, minMiningSeconds.
+# Supported: + - * /, parentheses, min, max, floor, ceil, clamp.
+
+worldProtection:
+  enabled: true
+  protectNonMiningBlocks: true
+  creativeBypass: true
+  allowOpBypass: false
+  bypassPermission: "statsplugin.bypass.worldbreak"
+
+mining:
+  enabled: true
+  mode: "PROTOCOLLIB_ZONE_FATIGUE"
+  protectUnconfiguredBlocks: true
+  requireZoneByDefault: true
+  creativeBypass: true
+
+  protection:
+    protectNonMiningBlocks: true
+    creativeBypass: true
+    bypassPermission: "statsplugin.bypass.worldbreak"
+
+  settings:
+    defaultRespawnSeconds: 30
+    allowOutsideZones: false
+
+  stats:
+    baseBreakingPower: 1.0
+    baseMiningSpeed: 1.0
+    baseMiningLuck: 0.0
+
+  feedback:
+    actionbar: false
+    bossbar: false
+    blockCracks: true
+    particles: false
+    sounds: true
+
+  session:
+    targetRange: 6
+    maxDistance: 6.0
+    targetLostToleranceMillis: 350
+
+  zoneFatigue:
+    enabled: true
+    amplifier: 2
+    durationTicks: 60
+    refreshTicks: 20
+    hideParticles: true
+    hideIcon: true
+    ambient: false
+    applyOnlyWithMiningTool: false
+
+  zoneEffects:
+    haste:
+      amplifier: 0
+      durationTicks: 60
+    visualAttackSpeed:
+      enabled: true
+      amount: 20.0
+      applyOnlyWithMiningTool: false
+
+  formulas:
+    actualMiningSeconds: "max(minMiningSeconds, miningSeconds / max(0.1, miningSpeed) * zoneBreakTimeMultiplier)"
+    minMiningSeconds: 0.1
+
+  luck:
+    enabled: true
+    mode: "EXTRA_AMOUNT"
+    luckPerGuaranteedExtra: 100
+    maxExtraAmount: 10
+
+  resources:
+    coal:
+      name: "Coal"
+      enabled: true
+      blocks: ["COAL_ORE", "DEEPSLATE_COAL_ORE"]
+      displayBlock: "COAL_ORE"
+      replacementBlock: "BEDROCK"
+      respawnSeconds: 30
+      requirements:
+        requiredMiningLevel: 1
+        requiredBreakingPower: 1.0
+        requiredToolTypes: ["PICKAXE"]
+      mining:
+        miningSeconds: 3.0
+        miningXp: 10
+        playerXp: 0
+      drops:
+        - type: "VANILLA"
+          material: "COAL"
+          minAmount: 1
+          maxAmount: 2
+          chance: 100.0
+
+# Zones are never generated automatically. Create them with /miningadmin.
+# miningZones:
+#   coal_mine:
+#     name: "Coal Mine"
+#     enabled: true
+#     world: "world"
+#     shape: "CUBOID"
+#     pos1: {x: 0, y: 50, z: 0}
+#     pos2: {x: 30, y: 80, z: 30}
+#     allowedResources: ["coal"]
+#     settings:
+#       requireZone: true
+#       allowOnlyListedResources: true
+#       respawnMultiplier: 1.0
+#       miningXpMultiplier: 1.0
+#       breakTimeMultiplier: 1.0
+#     requirements:
+#       requiredPlayerLevel: 1
+#       requiredMiningLevel: 1
+#       requiredQuest: ""
+#       requiredQuestState: ""
+
+miningZones: {}
+
+debug:
+  mining: false
+  miningZones: false
+  miningFormula: false

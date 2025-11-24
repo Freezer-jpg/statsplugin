@@ -9,7 +9,9 @@ public enum ItemRarity {
     RARE     ("#5555FF"),
     EPIC     ("#AA00FF"),
     LEGENDARY("#FFAA00"),
-    MYTHIC   ("#FF3366");
+    MYTHIC   ("#FF3366"),
+    BRONZE   ("#FF5134");
+
 
     private final String hex;
     ItemRarity(String hex) { this.hex = hex; }

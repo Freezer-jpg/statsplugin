@@ -1,0 +1,24 @@
+# ============================================================
+# Physical Quest NPC Locations
+# ============================================================
+# This file stores real Bukkit quest NPC entities and their locations.
+# quests.yml controls quest logic, markers, and player-specific visibility.
+# Quest stages and TALK_TO_NPC objectives reference the physical npcId.
+#
+# Fields: logicalNpc, name, entityType, world, x/y/z, yaw, pitch.
+# Creative players may see all NPCs when npcVisibility.creativeSeesAll is true.
+#
+# Example:
+# npcs:
+#   boar_hunter_camp:
+#     logicalNpc: boar_hunter
+#     name: "Boar Hunter"
+#     entityType: VILLAGER
+#     world: MMO
+#     x: 10.5
+#     y: 64.0
+#     z: 20.5
+#     yaw: 180.0
+#     pitch: 0.0
+
+npcs: {}

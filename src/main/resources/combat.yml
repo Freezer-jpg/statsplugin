@@ -1,0 +1,18 @@
+# ============================================================
+# Combat Configuration
+# ============================================================
+# knockback.base controls horizontal force; knockback.y controls lift.
+# Ability costs use mana. Durations and cooldowns are measured in ticks
+# (20 ticks = approximately one second).
+
+combat:
+  knockback:
+    base: 0.40
+    y: 0.35
+
+ability:
+  damage_boost:
+    cost: 25.0
+    multiplier: 1.5
+    duration-ticks: 60
+    cooldown-ticks: 100

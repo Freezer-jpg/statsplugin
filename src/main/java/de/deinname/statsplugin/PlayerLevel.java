@@ -63,12 +63,10 @@ public class PlayerLevel {
     // Fügt XP hinzu
     public void addXP(double amount) {
         if (level >= MAX_LEVEL) {
-            player.sendMessage("§6Du hast bereits das Maximum Level erreicht!");
             return;
         }
 
         xp += amount;
-        player.sendMessage("§a+§e" + String.format("%.0f", amount) + " XP");
 
         // Level-Up Check
         while (xp >= getRequiredXP() && level < MAX_LEVEL) {
@@ -84,12 +82,6 @@ public class PlayerLevel {
         level++;
         skillPoints += 2; // 2 Skill Points pro Level
 
-        // Stats erhöhen (Auto-Scaling)
-        stats.setBaseHealth(stats.getBaseHealth() + 5.0);    // +5 HP pro Level
-        stats.setBaseDamage(stats.getBaseDamage() + 0.5);    // +0.5 Damage pro Level
-        stats.setBaseArmor(stats.getBaseArmor() + 1.0);      // +1 Armor pro Level
-
-
         // Effekte
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1.0f, 1.0f);
         player.getWorld().spawnParticle(
@@ -98,31 +90,7 @@ public class PlayerLevel {
                 50, 0.5, 1, 0.5, 0.1
         );
 
-        // Health auffrischen
-        player.setMaxHealth(stats.getHealth());
-        player.setHealth(stats.getHealth());
-
-        // Nachricht
-        player.sendMessage("§6§l============================");
-        player.sendMessage("§e§l         LEVEL UP!");
-        player.sendMessage("§a§l    Level " + (level - 1) + " → Level " + level);
-        player.sendMessage("");
-        player.sendMessage("§7Neue Stats:");
-        player.sendMessage("§c  ❤ Health: §f" + String.format("%.0f", stats.getHealth()));
-        player.sendMessage("§c  ⚔ Damage: §f" + String.format("%.1f", stats.getDamage()));
-        player.sendMessage("§7  🛡 Armor: §f" + String.format("%.0f", stats.getArmor()));
-        player.sendMessage("");
-        player.sendMessage("§6+2 Skill Points! §7(Insgesamt: §e" + skillPoints + "§7)");
-        player.sendMessage("§7Nutze §e/stats allocate §7um Stats zu verbessern!");
-        player.sendMessage("§6§l============================");
-
-        // Wenn Max Level erreicht
-        if (level >= MAX_LEVEL) {
-            player.sendMessage("");
-            player.sendMessage("§6§l🎉 GRATULATION! 🎉");
-            player.sendMessage("§eDu hast das Maximum Level erreicht!");
-            player.sendMessage("");
-        }
+        player.sendMessage("§aLevel Up! §eYou are now Level " + level + "§a. §7(+2 Attribute Points)");
 
         updateXPBar();
     }
@@ -140,92 +108,45 @@ public class PlayerLevel {
         player.setExp(Math.min(1.0f, Math.max(0.0f, progress)));
     }
 
-    // Nutzt einen Skill Point um einen Stat zu erhöhen
+    // Spend attribute points
     public boolean allocateSkillPoint(String statType, int amount) {
+        if (amount <= 0) return false;
         if (skillPoints < amount) {
-            player.sendMessage("§cNicht genug Skill Points! Du hast: " + skillPoints);
+            player.sendMessage("§cNot enough attribute points! You have: " + skillPoints);
             return false;
         }
 
-        double multiplier = amount;
-
         switch (statType.toLowerCase()) {
-            case "health", "hp" -> {
-                double inc = 10.0 * multiplier;
-                stats.setBaseHealth(stats.getBaseHealth() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + " Health! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-
-                // MaxHealth auf neuen TOTAL-Wert setzen (Base + Items)
-                player.setMaxHealth(stats.getHealth());
-                return true;
-            }
-            case "damage", "dmg" -> {
-                double inc = 1.0 * multiplier;
-                stats.setBaseDamage(stats.getBaseDamage() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + " Damage! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-                return true;
-            }
-            case "armor", "def" -> {
-                double inc = 2.0 * multiplier;
-                stats.setBaseArmor(stats.getBaseArmor() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + " Armor! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-                return true;
-            }
-            case "critchance", "crit" -> {
-                double inc = 1.0 * multiplier;
-                stats.setBaseCritChance(stats.getBaseCritChance() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + "% Crit Chance! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-                return true;
-            }
-            case "critdamage", "critdmg" -> {
-                double inc = 5.0 * multiplier;
-                stats.setBaseCritDamage(stats.getBaseCritDamage() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + "% Crit Damage! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-                return true;
-            }
-            case "range" -> {
-                double inc = 0.5 * multiplier;
-                stats.setBaseRange(stats.getBaseRange() + inc);
-                skillPoints -= amount;
-                player.sendMessage("§a+" + inc + " Range! §7(Verbleibende Points: §e" + skillPoints + "§7)");
-                return true;
-            }
+            case "strength", "str" -> stats.setBaseStrength(stats.getBaseStrength() + amount);
+            case "dexterity", "dex" -> stats.setBaseDexterity(stats.getBaseDexterity() + amount);
+            case "intelligence", "int" -> stats.setBaseIntelligence(stats.getBaseIntelligence() + amount);
+            case "wisdom", "wis" -> stats.setBaseWisdom(stats.getBaseWisdom() + amount);
             default -> {
-                player.sendMessage("§cUnbekannter Stat! Verfügbar: health, damage, armor, critchance, critdamage, range");
+                player.sendMessage("§cUnknown attribute! Available: strength, dexterity, intelligence, wisdom");
                 return false;
             }
         }
 
+        skillPoints -= amount;
+        player.sendMessage("§aAllocated §e" + amount + "§a point(s). §7Remaining: §e" + skillPoints);
+        return true;
     }
 
-    // Reset Skill Points (gibt alle ausgegebenen Points zurück)
-    public void resetSkillPoints() {
-        // Berechne wie viele Points der Spieler insgesamt haben sollte
-        int totalPoints = (level - 1) * 2; // 2 pro Level (außer Level 1)
+    /**
+     * Resets only spent attribute points (STR/DEX/INT/WIS) and refunds them back into the pool.
+     * Level and XP stay unchanged.
+     */
+    public int resetAttributePoints() {
+        int spent = (int) Math.round(stats.getBaseStrength() + stats.getBaseDexterity() + stats.getBaseIntelligence() + stats.getBaseWisdom());
+        if (spent <= 0) return 0;
 
-        // Stats auf Base-Level zurücksetzen (nur das was durch Level kam)
-        double baseHealth = 20.0 + (level - 1) * 5.0;
-        double baseDamage = 5.0 + (level - 1) * 0.5;
-        double baseArmor = 0.0 + (level - 1) * 1.0;
+        stats.setBaseStrength(0);
+        stats.setBaseDexterity(0);
+        stats.setBaseIntelligence(0);
+        stats.setBaseWisdom(0);
 
-        stats.setHealth(baseHealth);
-        stats.setDamage(baseDamage);
-        stats.setArmor(baseArmor);
-        stats.setCritChance(5.0);
-        stats.setCritDamage(150.0);
-        stats.setRange(3.0);
-
-        skillPoints = totalPoints;
-
-        player.setMaxHealth(stats.getHealth());
-        player.setHealth(stats.getHealth());
-
-        player.sendMessage("§aSkill Points wurden zurückgesetzt! Du hast jetzt §e" + skillPoints + " §aPoints zum Verteilen.");
+        skillPoints += spent;
+        return spent;
     }
 
     @Override

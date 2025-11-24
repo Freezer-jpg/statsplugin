@@ -1,0 +1,19 @@
+# ============================================================
+# Global Mob Configuration
+# ============================================================
+# custom_mobs.xp contains optional XP overrides by custom mob id.
+# Examples include wild_boar and baby_wild_boar.
+# Physical spawnpoint definitions are stored separately in mobspawns.yml.
+# Spawn locations search near each spawnpoint's configured Y level.
+# Candidate chunks must already be loaded; spawning never loads chunks.
+
+custom_mobs:
+  xp: {}
+  xp_scale_multiplier: 1.15
+
+spawnpoints:
+  only-spawn-in-loaded-chunks: true
+  max-spawns-per-tick: 3
+  activation-range: 80.0
+  vertical-search-range: 3
+  max-random-location-attempts: 10

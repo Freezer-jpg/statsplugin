@@ -1,0 +1,83 @@
+# ============================================================
+# Progression Configuration
+# ============================================================
+# Controls main-level XP, mana growth, attribute respec cost, and mining.
+# XP requirement uses: base * multiplier^(level - 1), capped by max-level.
+
+xp:
+  base: 100.0
+  multiplier: 1.15
+  max-level: 100
+  announce:
+    chat: false
+    color: "#FFD166"
+  mobs:
+    default: 0
+    HOSTILE: 4
+    PASSIVE: 1
+    NEUTRAL: 2
+    WITCH: 20
+    ZOMBIE: 6
+    SKELETON: 6
+    SPIDER: 6
+    CREEPER: 8
+    ENDERMAN: 12
+    IRON_GOLEM: 10
+    SNOW_GOLEM: 3
+    WOLF: 2
+    COW: 5
+    SHEEP: 5
+    PIG: 5
+    CHICKEN: 5
+
+mana:
+  base-max: 50.0
+  per-level: 5.0
+  base-regen: 1.0
+  regen-per-level: 0.1
+
+respec:
+  cost:
+    bronze: 1000
+
+mining:
+  enabled: true
+  allowed_worlds: []
+  areas: []
+  required_mining_level: 0
+  tool_check:
+    enabled: true
+    require_pickaxe: true
+    required_tool_tier: "WOOD"
+  max-level: 100
+  xp_base: 50.0
+  xp_multiplier: 1.12
+  xp_to_main:
+    mode: "direct"
+    direct_multiplier: 0.0
+    per_level_reward: 0.0
+  blocks:
+    COAL_ORE:
+      respawn: 8
+      placeholder: BEDROCK
+      mining_xp: 6
+      drops:
+        - item: COAL
+          min: 1
+          max: 2
+    IRON_ORE:
+      respawn: 10
+      placeholder: BEDROCK
+      mining_xp: 10
+      drops:
+        - item: RAW_IRON
+          min: 1
+          max: 2
+    GOLD_ORE:
+      respawn: 12
+      placeholder: BEDROCK
+      mining_xp: 14
+      drops:
+        - item: RAW_GOLD
+          min: 1
+          max: 2

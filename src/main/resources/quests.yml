@@ -1,0 +1,628 @@
+# ============================================================
+# Quest Config Guide
+# ============================================================
+#
+# quests:
+#   quest_id:
+#     name: "Display Name"
+#     description:
+#       - "Line 1"
+#       - "Line 2"
+#     startNpc: "npc_id"
+#     endNpc: "npc_id"
+#     repeatable: false
+#     requiredLevel: 1
+#     autoTrackOnAccept: true
+#     requirements:
+#       requiredLevel: 5
+#       completedQuests:
+#         - "previous_quest_id"
+#
+#     objectives:
+#       - id: "kill_boars"
+#         type: "KILL_MOB"
+#         mobId: "wild_boar"
+#         amount: 3
+#         display: "Kill Boars"
+#
+#       - id: "collect_tusks"
+#         type: "COLLECT_ITEM"
+#         questItemId: "boar_tusk"
+#         amount: 3
+#         display: "Collect Boar Tusks"
+#
+#       - id: "talk_return"
+#         type: "TALK_TO_NPC"
+#         npcId: "boar_hunter"
+#         amount: 1
+#         display: "Talk to the Boar Hunter"
+#
+#       - id: "kill_cows"
+#         type: "KILL_ENTITY"
+#         entityType: "COW"
+#         amount: 5
+#         display: "Kill Cows"
+#
+#       - id: "enter_cave"
+#         type: "ENTER_AREA"
+#         areaId: "dark_cave_entrance"
+#         amount: 1
+#         display: "Enter the Dark Cave"
+#
+#       - id: "leave_cave"
+#         type: "EXIT_AREA"
+#         areaId: "dark_cave_entrance"
+#         amount: 1
+#         display: "Leave the Dark Cave"
+#
+#       - id: "inspect_sword"
+#         type: "INTERACT_OBJECT"
+#         objectId: "fallen_sword"
+#         amount: 1
+#         display: "Inspect the Fallen Sword"
+#
+#       - id: "gather_herbs"
+#         type: "GATHER_OBJECT"
+#         objectId: "moon_herb"
+#         amount: 3
+#         display: "Gather Moon Herbs"
+#
+#       - id: "equip_sword"
+#         type: "EQUIP_ITEM"
+#         templateId: "rusty_sword"
+#         amount: 1
+#         display: "Equip the Rusty Sword"
+#         onComplete:
+#           - type: "MESSAGE"
+#             text: "The sword feels familiar."
+#
+#       - id: "use_scroll"
+#         type: "USE_ITEM"
+#         questItemId: "cave_scroll"
+#         amount: 1
+#         consume: true
+#         display: "Use the Cave Scroll"
+#         onUse:
+#           - type: "TITLE"
+#             title: "A memory returns..."
+#             subtitle: "You remember the cave entrance."
+#
+#       - id: "carry_hides"
+#         type: "HAVE_ITEM"
+#         questItemId: "boar_hide"
+#         amount: 4
+#         display: "Have 4 Boar Hides"
+#
+#       - id: "deliver_herbs"
+#         type: "DELIVER_ITEM"
+#         questItemId: "moon_herb"
+#         npcId: "boar_hunter"
+#         amount: 3
+#         consume: true
+#         display: "Deliver 3 Moon Herbs"
+#
+#       - id: "open_starter_bag"
+#         type: "OPEN_LOOTBAG"
+#         lootbagId: "starter_bag"
+#         amount: 1
+#         display: "Open the Starter Lootbag"
+#
+#       - id: "craft_bandage"
+#         type: "CRAFT_RECIPE"
+#         recipeId: "starter_bandage"
+#         amount: 1
+#         display: "Craft a Starter Bandage"
+#
+#       - id: "open_blacksmith"
+#         type: "OPEN_SHOP"
+#         shopId: "blacksmith"
+#         amount: 1
+#         display: "Open the Blacksmith Shop"
+#
+#       - id: "buy_arrows"
+#         type: "BUY_FROM_SHOP"
+#         shopId: "blacksmith"
+#         item: "ARROW"
+#         amount: 16
+#         display: "Buy 16 Arrows"
+#
+#       - id: "sell_iron"
+#         type: "SELL_TO_SHOP"
+#         shopId: "blacksmith"
+#         item: "IRON_INGOT"
+#         amount: 1
+#         display: "Sell an Iron Ingot"
+#
+#       - id: "unlock_camp"
+#         type: "UNLOCK_TELEPORTER"
+#         teleporterId: "starter_camp"
+#         amount: 1
+#         display: "Unlock the Camp Teleporter"
+#
+#       - id: "use_camp"
+#         type: "USE_TELEPORTER"
+#         teleporterId: "starter_camp"
+#         amount: 1
+#         display: "Use the Camp Teleporter"
+#
+#     startTriggers:
+#       - type: "ENTER_AREA"
+#         areaId: "dark_cave_entrance"
+#       - type: "INTERACT_OBJECT"
+#         objectId: "fallen_sword"
+#
+#     rewards:
+#       xp: 50
+#       currency:
+#         bronze: 25
+#         silver: 0
+#         gold: 0
+#       items:
+#         - type: "ITEM_TEMPLATE"
+#           templateId: "starter_sword"
+#           amount: 1
+#       choiceItems:
+#         choose: 1
+#         items:
+#           - type: "ITEM_TEMPLATE"
+#             templateId: "hunter_sword"
+#             amount: 1
+#           - type: "ITEM_TEMPLATE"
+#             templateId: "hunter_bow"
+#             amount: 1
+#
+# Reward rules:
+# - `xp` grants custom MMO XP.
+# - `currency` grants bronze/silver/gold through the currency service.
+# - `items` are fixed item-template rewards and are always granted.
+# - `choiceItems.items` are selectable rewards.
+# - `choiceItems.choose: 1` requires exactly one selection before claiming.
+# - Finishing the final objective changes the quest to READY_TO_CLAIM.
+# - No rewards are delivered until the player presses Claim in the reward GUI.
+#
+# questItemDrops:
+#   boar_tusk:
+#     mobIds:
+#       - "wild_boar"
+#       - "baby_wild_boar"
+#     chance: 50.0
+#     onlyIfQuestActive: true
+#     relatedQuest: "boar_tusks_1"
+#     objectiveId: "collect_tusks"
+#
+# Staged quest example:
+#
+# quests:
+#   boar_story_1:
+#     name: "Boar Trouble"
+#     repeatable: false
+#     requiredLevel: 1
+#     autoTrackOnAccept: true
+#     stages:
+#       - id: "start"
+#         npc: "boar_hunter"
+#         dialogue:
+#           - speaker: "Boar Hunter"
+#             text:
+#               - "The boars are getting too close."
+#               - "Can you help?"
+#         objectives:
+#           - id: "talk_start"
+#             type: "TALK_TO_NPC"
+#             npcId: "boar_hunter"
+#             amount: 1
+#             display: "Talk to the Boar Hunter"
+#         nextStage: "kill_boars"
+#
+#       - id: "kill_boars"
+#         objectives:
+#           - id: "kill_boars"
+#             type: "KILL_MOB"
+#             mobId: "wild_boar"
+#             amount: 3
+#             display: "Kill Boars"
+#           - id: "collect_hides"
+#             type: "COLLECT_ITEM"
+#             questItemId: "boar_hide"
+#             amount: 3
+#             display: "Collect Boar Hides"
+#         nextStage: "talk_farmer"
+#
+#       - id: "talk_farmer"
+#         npc: "farmer"
+#         objectives:
+#           - id: "talk_farmer"
+#             type: "TALK_TO_NPC"
+#             npcId: "farmer"
+#             amount: 1
+#             display: "Talk to the Farmer"
+#         nextStage: "return_hunter"
+#
+#       - id: "return_hunter"
+#         npc: "boar_hunter"
+#         objectives:
+#           - id: "return_hunter"
+#             type: "TALK_TO_NPC"
+#             npcId: "boar_hunter"
+#             amount: 1
+#             display: "Return to the Boar Hunter"
+#         complete: true
+#
+# Full item-objective example (documentation only):
+#
+# quests:
+#   echoes_of_the_cave:
+#     name: "Echoes of the Cave"
+#     description:
+#       - "A strange memory returns as you enter the cave."
+#       - "Find the fallen blade and gather herbs before leaving."
+#     repeatable: true
+#     requiredLevel: 1
+#     autoTrackOnAccept: true
+#     startTriggers:
+#       - type: "ENTER_AREA"
+#         areaId: "dark_cave"
+#     stages:
+#       - id: "enter_cave"
+#         objectives:
+#           - id: "enter_dark_cave"
+#             type: "ENTER_AREA"
+#             areaId: "dark_cave"
+#             amount: 1
+#
+# External-system stage chain example:
+#
+#       - id: "open_lootbag"
+#         objectives:
+#           - id: "open_starter_bag"
+#             type: "OPEN_LOOTBAG"
+#             lootbagId: "starter_bag"
+#             amount: 1
+#             display: "Open the Starter Lootbag"
+#         nextStage: "craft_bandage"
+#       - id: "craft_bandage"
+#         objectives:
+#           - id: "craft_starter_bandage"
+#             type: "CRAFT_RECIPE"
+#             recipeId: "starter_bandage"
+#             amount: 1
+#             display: "Craft a Starter Bandage"
+#         nextStage: "visit_blacksmith"
+#       - id: "visit_blacksmith"
+#         objectives:
+#           - id: "open_blacksmith"
+#             type: "OPEN_SHOP"
+#             shopId: "blacksmith"
+#             amount: 1
+#             display: "Open the Blacksmith Shop"
+#         nextStage: "buy_supplies"
+#       - id: "buy_supplies"
+#         objectives:
+#           - id: "buy_arrows"
+#             type: "BUY_FROM_SHOP"
+#             shopId: "blacksmith"
+#             item: "ARROW"
+#             amount: 16
+#             display: "Buy 16 Arrows"
+#         nextStage: "unlock_teleporter"
+#       - id: "unlock_teleporter"
+#         objectives:
+#           - id: "unlock_camp_teleporter"
+#             type: "UNLOCK_TELEPORTER"
+#             teleporterId: "starter_camp"
+#             amount: 1
+#             display: "Unlock the Camp Teleporter"
+#         nextStage: "use_teleporter"
+#       - id: "use_teleporter"
+#         objectives:
+#           - id: "use_camp_teleporter"
+#             type: "USE_TELEPORTER"
+#             teleporterId: "starter_camp"
+#             amount: 1
+#             display: "Use the Camp Teleporter"
+#         complete: true
+#             display: "Enter the Dark Cave"
+#         nextStage: "find_sword"
+#       - id: "find_sword"
+#         objectives:
+#           - id: "inspect_sword"
+#             type: "INTERACT_OBJECT"
+#             objectId: "fallen_sword"
+#             amount: 1
+#             display: "Inspect the Fallen Sword"
+#         nextStage: "equip_sword"
+#       - id: "equip_sword"
+#         objectives:
+#           - id: "equip_rusty_sword"
+#             type: "EQUIP_ITEM"
+#             templateId: "rusty_sword"
+#             amount: 1
+#             display: "Equip the Rusty Sword"
+#             onComplete:
+#               - type: "MESSAGE"
+#                 text: "The sword feels familiar."
+#         nextStage: "gather_herbs"
+#       - id: "gather_herbs"
+#         objectives:
+#           - id: "gather_moon_herbs"
+#             type: "GATHER_OBJECT"
+#             objectId: "moon_herb"
+#             amount: 3
+#             display: "Gather Moon Herbs"
+#         nextStage: "use_scroll"
+#       - id: "use_scroll"
+#         objectives:
+#           - id: "use_cave_scroll"
+#             type: "USE_ITEM"
+#             questItemId: "cave_scroll"
+#             amount: 1
+#             consume: true
+#             display: "Use the Cave Scroll"
+#             onUse:
+#               - type: "TITLE"
+#                 title: "A memory returns..."
+#                 subtitle: "You remember the way out."
+#         nextStage: "leave_cave"
+#       - id: "leave_cave"
+#         objectives:
+#           - id: "exit_dark_cave"
+#             type: "EXIT_AREA"
+#             areaId: "dark_cave"
+#             amount: 1
+#             display: "Leave the Dark Cave"
+#         complete: true
+#     rewards:
+#       xp: 150
+#       currency:
+#         bronze: 80
+#         silver: 0
+#         gold: 0
+#       items:
+#         - type: "ITEM_TEMPLATE"
+#           templateId: "boar_coin"
+#           amount: 2
+#       choiceItems:
+#         choose: 1
+#         items:
+#           - type: "ITEM_TEMPLATE"
+#             templateId: "hunter_sword"
+#             amount: 1
+#           - type: "ITEM_TEMPLATE"
+#             templateId: "hunter_ring"
+#             amount: 1
+#
+# NPC preparation:
+#
+# npcVisibility:
+#   creativeSeesAll: true
+#
+# questMarkers:
+#   enabled: true
+#   available: "?"
+#   ready: "?"
+#   active: "!"
+#   showActiveNotReady: true
+#
+# npcs:
+#   hunter_camp:
+#     logicalNpc: "hunter"
+#     name: "Boar Hunter"
+#     entityType: "VILLAGER"
+#     visibility:
+#       default: true
+#     skin:
+#       type: "NONE"
+#
+#   hunter_farm:
+#     logicalNpc: "hunter"
+#     name: "Boar Hunter"
+#     entityType: "VILLAGER"
+#     visibility:
+#       default: false
+#       showWhen:
+#         quest: "boar_story_1"
+#         stage: "return_hunter"
+#       # Optional hideWhen uses the same quest/stage fields.
+#     skin:
+#       type: "NONE"
+#
+# Future skin types may include PLAYER_NAME, TEXTURE_VALUE_SIGNATURE,
+# and CUSTOM_MODEL_DATA. Current quest logic identifies NPCs by PDC npc id.
+# Multiple real NPCs may share logicalNpc, but stages and TALK_TO_NPC
+# objectives must reference the actual npc id at the required location.
+#
+# Supported objective types:
+# - KILL_MOB: custom mob id, field `mobId`
+# - COLLECT_ITEM: quest item id, field `questItemId`
+# - TALK_TO_NPC: npc id, field `npcId`
+# - KILL_ENTITY: optional vanilla entity support, field `entityType`
+# - ENTER_AREA: quest area id, field `areaId`
+# - EXIT_AREA: quest area id, field `areaId`
+# - INTERACT_OBJECT: quest object id, field `objectId`
+# - GATHER_OBJECT: gatherable quest object id, field `objectId`
+# - EQUIP_ITEM: equipped template/quest item, field `templateId` or `questItemId`
+# - USE_ITEM: right-click item, field `templateId` or `questItemId`; optional `consume`
+# - HAVE_ITEM: current inventory count, field `templateId` or `questItemId`
+# - DELIVER_ITEM: deliver inventory items to `npcId`; optional `consume`
+# - OPEN_LOOTBAG: lootbag id from loot.yml, field `lootbagId`
+# - CRAFT_RECIPE: custom recipe id from recipes.yml, field `recipeId`
+# - OPEN_SHOP: NPC shop id from shops.yml, field `shopId`
+# - BUY_FROM_SHOP: successful purchase; `shopId` plus `item` or `templateId`
+# - SELL_TO_SHOP: successful sale; `shopId` plus `item` or `templateId`
+# - UNLOCK_TELEPORTER: teleporter id from teleporters.yml, field `teleporterId`
+# - USE_TELEPORTER: successful teleporter use, field `teleporterId`
+# - MINE_RESOURCE: successful custom mining resource, field `resourceId`
+# - MINE_BLOCK: successful custom mining block, list field `blocks`
+#   UNLOCK_TELEPORTER checks persistent player progress when a quest is
+#   accepted, a stage starts, or the quest menu opens. Already-unlocked
+#   teleporters therefore complete the objective without a second unlock.
+#
+# Mining example:
+#       - id: "mine_coal"
+#         type: "MINE_RESOURCE"
+#         resourceId: "coal"
+#         amount: 5
+#         display: "Mine 5 Coal"
+#
+#       - id: "mine_coal_blocks"
+#         type: "MINE_BLOCK"
+#         blocks: ["COAL_ORE", "DEEPSLATE_COAL_ORE"]
+#         amount: 5
+#         display: "Mine 5 Coal Ore"
+#
+# Supported reward types:
+# - xp
+# - currency bronze/silver/gold
+# - item template rewards from saved-items.<templateId>
+# - choice item-template rewards under rewards.choiceItems
+#
+# Shared quest actions also support:
+# - GIVE_LOOTBAG: fields `lootbagId` and optional `amount`
+# - OPEN_SHOP: field `shopId`
+# - UNLOCK_TELEPORTER: field `teleporterId`
+#   This action respects teleporters.yml `unlock.allowQuest`. If the
+#   teleporter is already unlocked, the action is treated as successful.
+#
+# Teleporter rewards are delivered only after Claim is pressed:
+#     rewards:
+#       teleporters:
+#         - teleporterId: "coal_mine"
+#           display: "Coal Mine Teleporter"
+# The quest first becomes READY_TO_CLAIM. The unlock is not granted when
+# the final mining objective merely finishes.
+#
+# Notes:
+# - Custom mobs use `mobId`, not vanilla entity type.
+# - Wild boars use `wild_boar` / `baby_wild_boar`.
+# - Quest items are marked internally with PDC `quest_item_id`.
+# - Generated template items are marked internally with PDC `item_template_id`.
+# - EQUIP_ITEM, USE_ITEM, HAVE_ITEM, and DELIVER_ITEM match these PDC ids,
+#   never display names or lore.
+# - HAVE_ITEM reads the player's real current inventory count.
+# - EQUIP_ITEM checks main/off hand, armor, and custom equipment slots.
+# - USE_ITEM consumes exactly one matching item only after successful progress
+#   when `consume: true`.
+# - DELIVER_ITEM runs when the configured quest NPC is clicked.
+# - Item template rewards use existing item template ids.
+# - Lootbag ids are defined in loot.yml under lootbags.bags.
+# - Custom recipe ids are defined in recipes.yml under recipes.
+# - Shop ids are defined in shops.yml under shops.
+# - Teleporter ids are defined in teleporters.yml under teleporters.
+# - Multiple questItemDrops can use the same mobIds and roll independently.
+# - Quest areas and their onEnter/onExit actions are defined in quest_areas.yml.
+# - Quest objects and their interaction/gather actions are defined in quest_objects.yml.
+# - INTERACT_OBJECT startTriggers use `objectId` and can complete the first objective
+#   during the same interaction that accepts the quest.
+# - Finishing a final object objective marks the quest READY_TO_CLAIM.
+# - Rewards are only delivered after the player confirms them in the reward GUI.
+# - Old direct objectives are treated as a single stage.
+# - Only objectives in the player's current stage progress or produce quest drops.
+# - Quest marker and NPC visibility updates are event-driven, not tick-based.
+
+npcVisibility:
+  creativeSeesAll: true
+
+questMarkers:
+  enabled: true
+  available: "?"
+  ready: "?"
+  active: "!"
+  showActiveNotReady: true
+
+npcs:
+  boar_hunter:
+    logicalNpc: "boar_hunter"
+    name: "Boar Hunter"
+    entityType: "VILLAGER"
+    visibility:
+      default: true
+    skin:
+      type: "NONE"
+  farmer:
+    logicalNpc: "farmer"
+    name: "Farmer"
+    entityType: "VILLAGER"
+    visibility:
+      default: true
+    skin:
+      type: "NONE"
+
+quests:
+  boar_tusks:
+    name: "Boar Hunt"
+    description:
+      - "Collect 3 Tusks by killing Boars."
+      - "Bring 3 Boar Tusks back to the quest giver."
+    startNpc: "boar_hunter"
+    endNpc: "boar_hunter"
+    repeatable: false
+    requiredLevel: 1
+    autoTrackOnAccept: true
+    objectives:
+      - id: "kill_boars"
+        type: "KILL_MOB"
+        mobId: "wild_boar"
+        amount: 3
+        display: "Kill Boars"
+      - id: "collect_tusks"
+        type: "COLLECT_ITEM"
+        questItemId: "boar_tusk"
+        amount: 3
+        display: "Collect Boar Tusks"
+    rewards:
+      xp: 50
+      currency:
+        bronze: 25
+        silver: 0
+        gold: 0
+      items: []
+
+  boar_hide_1:
+    name: "Boar Hides"
+    description:
+      - "Bring me sturdy hides from the wild boars."
+    startNpc: "boar_hunter"
+    endNpc: "boar_hunter"
+    repeatable: true
+    requiredLevel: 1
+    autoTrackOnAccept: true
+    objectives:
+      - id: "kill_boars"
+        type: "KILL_MOB"
+        mobId: "wild_boar"
+        amount: 3
+        display: "Kill Boars"
+      - id: "collect_hides"
+        type: "COLLECT_ITEM"
+        questItemId: "boar_hide"
+        amount: 3
+        display: "Collect Boar Hides"
+    rewards:
+      xp: 50
+      currency:
+        bronze: 25
+        silver: 0
+        gold: 0
+      items:
+        - type: "ITEM_TEMPLATE"
+          templateId: "starter_sword"
+          amount: 1
+
+questItemDrops:
+  boar_tusk:
+    mobIds:
+      - "wild_boar"
+      - "baby_wild_boar"
+    chance: 50.0
+    onlyIfQuestActive: true
+    relatedQuest: "boar_tusks"
+    objectiveId: "collect_tusks"
+
+  boar_hide:
+    mobIds:
+      - "wild_boar"
+      - "baby_wild_boar"
+    chance: 100.0
+    onlyIfQuestActive: true
+    relatedQuest: "boar_hide_1"
+    objectiveId: "collect_hides"

@@ -1,6 +1,8 @@
 package de.deinname.statsplugin;
 
 import org.bukkit.entity.Player;
+import de.deinname.statsplugin.mining.PlayerMining;
+import de.deinname.statsplugin.foraging.PlayerForaging;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -10,16 +12,24 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.Player;
+import de.deinname.statsplugin.mining.PlayerMining;
 
 
 public class StatsManager {
     private final Map<UUID, PlayerStats> playerStats;
     private final Map<UUID, PlayerLevel> playerLevels;
+    private final Map<UUID, PlayerMining> playerMining;
+    private final Map<UUID, PlayerForaging> playerForaging;
     private StatsStorage storage;
 
     public StatsManager() {
         this.playerStats = new HashMap<>();
         this.playerLevels = new HashMap<>();
+        this.playerMining = new HashMap<>();
+        this.playerForaging = new HashMap<>();
     }
 
 
@@ -40,6 +50,14 @@ public class StatsManager {
             return new PlayerStats(uuid);
         });
     }
+    public void applyNoVanillaCooldown(Player p) {
+        AttributeInstance attr = p.getAttribute(Attribute.ATTACK_SPEED);
+        if (attr == null) return;
+
+        // Standard ist 4.0 – je höher, desto kürzer der Vanilla-Cooldown.
+        // 1024.0 => praktisch instant voll.
+        attr.setBaseValue(1024.0);
+    }
 
     // Lädt oder erstellt Level für einen Spieler
     public PlayerLevel getLevel(Player player) {
@@ -54,6 +72,25 @@ public class StatsManager {
         });
     }
 
+    // Lädt oder erstellt Mining-Level für einen Spieler
+    public PlayerMining getMining(Player player) {
+        return playerMining.computeIfAbsent(player.getUniqueId(), uuid -> {
+            PlayerMining mining = new PlayerMining(player);
+            if (storage != null) {
+                storage.loadMining(mining, uuid);
+            }
+            return mining;
+        });
+    }
+
+    public PlayerForaging getForaging(Player player) {
+        return playerForaging.computeIfAbsent(player.getUniqueId(), uuid -> {
+            PlayerForaging foraging = new PlayerForaging(player);
+            if (storage != null) storage.loadForaging(foraging, uuid);
+            return foraging;
+        });
+    }
+
     // Stats für UUID holen
     public PlayerStats getStats(UUID playerId) {
         return playerStats.get(playerId);
@@ -62,6 +99,15 @@ public class StatsManager {
     // Level für UUID holen
     public PlayerLevel getLevel(UUID playerId) {
         return playerLevels.get(playerId);
+    }
+
+    // Mining für UUID holen
+    public PlayerMining getMining(UUID playerId) {
+        return playerMining.get(playerId);
+    }
+
+    public PlayerForaging getForaging(UUID playerId) {
+        return playerForaging.get(playerId);
     }
 
     // Prüft ob Spieler Stats hat
@@ -73,11 +119,15 @@ public class StatsManager {
     public void removeStats(UUID playerId) {
         PlayerStats stats = playerStats.remove(playerId);
         PlayerLevel level = playerLevels.remove(playerId);
+        PlayerMining mining = playerMining.remove(playerId);
+        PlayerForaging foraging = playerForaging.remove(playerId);
         if (stats != null && storage != null) {
             storage.saveStats(stats);
             if (level != null) {
                 storage.saveLevel(level, playerId);
             }
+            if (mining != null) storage.saveMining(mining, playerId);
+            if (foraging != null) storage.saveForaging(foraging, playerId);
         }
     }
 
@@ -149,12 +199,12 @@ public class StatsManager {
         applySpeed(player);
     }
 
-    // Alle Stats clearen (z.B. beim Plugin-Disable) und speichern
+    // Alle geladenen Stats aus dem Speicher entfernen.
     public void clearAll() {
-        if (storage != null) {
-            storage.saveAll(this);
-        }
         playerStats.clear();
+        playerLevels.clear();
+        playerMining.clear();
+        playerForaging.clear();
     }
 
     public int getPlayerCount() {
@@ -175,6 +225,10 @@ public class StatsManager {
             if (level != null) {
                 storage.saveLevel(level, playerId);
             }
+            PlayerMining mining = playerMining.get(playerId);
+            if (mining != null) storage.saveMining(mining, playerId);
+            PlayerForaging foraging = playerForaging.get(playerId);
+            if (foraging != null) storage.saveForaging(foraging, playerId);
         }
     }
 

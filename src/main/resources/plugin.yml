@@ -1,39 +1,199 @@
 name: StatsPlugin
 version: 1.0
 main: de.deinname.statsplugin.StatsPlugin
-api-version: '1.21'
-author: DeinName
-description: RPG Stats System mit Damage, Crit, Range, Health und Armor
+api-version: '26.2'
+author: jtb
+description: RPG
 
 commands:
   stats:
-    description: Stats und Level System
-    usage: |
-      /stats - Zeige deine Stats
-      /stats allocate <stat> [amount] - Verteile Skill Points
-      /stats resetskills - Setze Skill Points zurück
-      /stats set <stat> <wert> [spieler] - Admin
-      /stats reset [spieler] - Admin
-      /stats save [spieler] - Admin
-    permission: stats.use
-    permission-message: Du hast keine Berechtigung!
+    description: View and administer custom player stats.
+    usage: /stats [show|get|set|add|reset|allocate] [arguments]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  statsplugin:
+    description: Reload and inspect StatsPlugin administration commands.
+    usage: /statsplugin <reload|help>
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
 
   itemadmin:
-    description: Editiere Item-Stats/NBT und Fähigkeiten
-    usage:
-      /itemadmin <setstat|setability|clear>
-    permission: stats.admin
+    description: Edit custom item stats, abilities, models, rarity, and lore.
+    usage: /itemadmin setability <skill|null> <mana> <cooldown> <trigger> <needsTarget>
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  itemtpl:
+    description: Manage saved custom item templates.
+    usage: /itemtpl <save|give|list|delete> [arguments]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  recipeditor:
+    description: Open the crafting recipe editor for an item template.
+    usage: /recipeditor <templateId>
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  lootbag:
+    description: List, give, and reload configured lootbags.
+    usage: /lootbag <give|list|reload> [arguments]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
 
   mobspawn:
-    description: Spawnt einen Custom-MMO-Mob
-    usage: /mobspawn <type> <level>
-    permission: stats.admin
-    permission-message: §cKeine Rechte.
+    description: Spawn a custom MMO mob at a chosen level.
+    usage: /mobspawn <mobId> <level>
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  mobsp:
+    description: Open or administer custom mob spawnpoints.
+    usage: /mobsp [gui|add|cleanup] [arguments]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  menu:
+    description: Open the main MMO menu.
+    usage: /menu
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  quest:
+    description: Perform player quest actions.
+    usage: /quest <accept|decline|skip|track|untrack> [questId]
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  quests:
+    description: Reload config-based quest definitions.
+    usage: /quests reload
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  questadmin:
+    description: Reload, give, or reset player quests.
+    usage: /questadmin <reload|reset|give> [player] [questId|all]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  questnpc:
+    description: Manage persistent physical quest NPCs.
+    usage: /questnpc [list|create|delete|respawn|reload|teleport] [arguments]
+    aliases: [qnpc, npcadmin]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  questarea:
+    description: Create, edit, inspect, and reload quest areas.
+    usage: /questarea [list|create|delete|pos1|pos2|tp|show|hide|reload] [areaId]
+    aliases: [qarea, areaadmin]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  questobject:
+    description: Create, edit, inspect, and reload quest objects.
+    usage: /questobject [list|create|delete|move|tp|show|hide|respawn|reload|setmaterial|settemplate|cleartemplate|scale|yaw|pitch|height] [objectId]
+    aliases: [qobject, objectadmin]
+    permission: statsplugin.command.questobject
+    permission-message: You do not have permission to use this command.
+
+  npcshop:
+    description: List, reload, create, bind, or unbind NPC shops.
+    usage: /npcshop <list|reload|create|bind|unbind> [shopId]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  ah:
+    description: Open and administer the Auction House.
+    usage: /ah [sell|mailbox|my]
+    aliases: [auction, auctionhouse]
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  teleporters:
+    description: Open the teleporter menu.
+    usage: /teleporters [teleporterId]
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  teleporteradmin:
+    description: Edit teleporters and manage player unlock progress.
+    usage: /teleporteradmin [create|delete|list|reload|unlock|lock|remove|reset|resetall|listunlocked]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  miningadmin:
+    description: Edit mining resources, zones, requirements, and respawns.
+    usage: /miningadmin [reload|validate|listzones|createzone|listresources|createresource|setpower|setseconds|adddrop|editdrop|getstats]
+    aliases: [mineadmin, miningzone, mzone]
+    permission: statsplugin.command.miningadmin
+    permission-message: You do not have permission to use this command.
+
+  foragingadmin:
+    description: Edit foraging resources, zones, requirements, and respawns.
+    usage: /foragingadmin [reload|validate|testlook|zones|resources|debugstatus]
+    aliases: [forestadmin, woodadmin]
+    permission: statsplugin.command.foragingadmin
+    permission-message: You do not have permission to use this command.
+
+  dungeonstart:
+    description: Create a dungeon instance and teleport the party inside.
+    usage: /dungeonstart
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
+
+  leavedungeon:
+    description: Leave the active dungeon and return to the saved location.
+    usage: /leavedungeon
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  party:
+    description: Administer the current party.
+    usage: /party <invite|join|leave|disband|list|kick|promote|chat> [arguments]
+    aliases: [p]
+    permission: statsplugin.everyone
+    permission-message: You do not have permission to use this command.
+
+  skill:
+    description: Cast and administer reusable skills.
+    usage: /skill <cast|list|info|reload> [skillId]
+    aliases: [skills]
+    permission: statsplugin.admin
+    permission-message: You do not have permission to use this command.
 
 permissions:
-  stats.use:
-    description: Erlaubt das Anzeigen von Stats
-    default: true
-  stats.admin:
-    description: Erlaubt das Ändern von Stats
+  statsplugin.admin:
+    description: Allows access to all StatsPlugin commands.
     default: op
+    children:
+      statsplugin.everyone: true
+      statsplugin.command.questobject: true
+      statsplugin.command.miningadmin: true
+      statsplugin.command.foragingadmin: true
+
+  statsplugin.command.questobject:
+    description: Allows administration of persistent quest objects.
+    default: op
+
+  statsplugin.command.miningadmin:
+    description: Allows administration of mining resources and zones.
+    default: op
+
+  statsplugin.command.foragingadmin:
+    description: Allows administration of foraging resources and zones.
+    default: op
+
+  statsplugin.bypass.worldbreak:
+    description: Allows bypassing survival/adventure block protection.
+    default: false
+
+  statsplugin.everyone:
+    description: Allows players to open the main MMO menu.
+    default: true
+
+# ProtocolLib is required by packet-based mining/foraging plus sign/chat packet features.
+depend:
+  - ProtocolLib
